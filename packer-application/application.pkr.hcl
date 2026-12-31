@@ -54,17 +54,18 @@ source "amazon-ebs" "application-west" {
   }
 }
 
-build {
-  hcp_packer_registry {
-    bucket_name = "learn-packer-application"
-    description = <<EOT
+hcp_packer_registry {
+  bucket_name = "learn-packer-application"
+  description = <<EOT
 Some nice description about the image being published to HCP Packer Registry.
-    EOT
-    bucket_labels = {
-      "foo-version" = "3.4.0",
-      "foo" = "bar",
-    }
+  EOT
+  bucket_labels = {
+    "foo-version" = "3.4.0",
+    "foo" = "bar",
   }
+}
+
+build {
   sources = [
     "source.amazon-ebs.application-east",
     "source.amazon-ebs.application-west"
